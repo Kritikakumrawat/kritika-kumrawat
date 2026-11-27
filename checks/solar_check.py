@@ -1,42 +1,70 @@
-"""
-solar_check.py
-==============
-Detect physically implausible GHI (global horizontal irradiance) readings.
-
-Check: GHI > GHI_NIGHT_MAX_WM2 when solar elevation < GHI_NIGHT_SOLAR_ELEV_DEG.
-
-If the sun is well below the horizon (below civil twilight), any GHI reading
-above a small noise threshold is a sensor error or logger misconfiguration.
-
-Note on this dataset:
-S01 shows GHI > 0 at 00:00 UTC. Colorado is UTC-7 in March, so 00:00 UTC
-is 17:00 local. Solar elevation at S01 at that time is around +10 degrees
-(still above horizon in early March at 40 N latitude). These are NOT errors.
-The solar_elevation_deg function is used to verify this per-row.
-"""
-
 import logging
-from datetime import datetime
 from utils.thresholds import GHI_NIGHT_SOLAR_ELEV_DEG, GHI_NIGHT_MAX_WM2
 from utils.solar_position import solar_elevation_deg
 
 logger = logging.getLogger(__name__)
 
 
-def check_solar(station_id: str, rows: list[dict], lat: float, lon: float) -> list[dict]:
+def check_solar(station_id, rows, lat, lon):
     """
-    Flag GHI readings that are non-zero when the sun is well below the horizon.
+    Flag GHI readings that are non-trivially positive when the sun is well
+    below the horizon (solar elevation < GHI_NIGHT_SOLAR_ELEV_DEG).
 
-    Parameters
-    ----------
-    station_id : e.g. "S01"
-    rows       : list of parsed data dicts with 'timestamp_utc' (datetime) and 'ghi_wm2'
-    lat        : station latitude (decimal degrees)
-    lon        : station longitude (decimal degrees)
+    GHI_NIGHT_MAX_WM2 is a small noise tolerance (default 10 W/m2) to avoid
+    flagging sensor noise near true zero.
 
-    Returns
-    -------
-    List of flag dicts (may be empty).
+    Groups consecutive night-GHI rows into single flags.
+
+    Returns list of flag dicts.
     """
-    # Placeholder ? implementation in Stage 4
-    return []
+    flags = []
+    if not rows:
+        return flags
+
+    run_start  = None
+    run_end    = None
+    run_count  = 0
+    run_max    = 0.0
+
+    for row in rows:
+        ts  = row['timestamp_utc']
+        ghi = row.get('ghi_wm2')
+        if ghi is None:
+            if run_start:
+                flags.append(_make_flag(station_id, run_start, run_end, run_count, run_max))
+                run_start = None; run_end = None; run_count = 0; run_max = 0.0
+            continue
+
+        elev = solar_elevation_deg(lat, lon, ts)
+
+        if elev < GHI_NIGHT_SOLAR_ELEV_DEG and ghi > GHI_NIGHT_MAX_WM2:
+            if run_start is None:
+                run_start = ts
+            run_end    = ts
+            run_count += 1
+            run_max    = max(run_max, ghi)
+        else:
+            if run_start is not None:
+                flags.append(_make_flag(station_id, run_start, run_end, run_count, run_max))
+                run_start = None; run_end = None; run_count = 0; run_max = 0.0
+
+    if run_start is not None:
+        flags.append(_make_flag(station_id, run_start, run_end, run_count, run_max))
+
+    if flags:
+        logger.info('%s ghi_wm2: %d night-time GHI violation blocks', station_id, len(flags))
+
+    return flags
+
+
+def _make_flag(station_id, start_ts, end_ts, count, max_val):
+    return {
+        'station_id': station_id,
+        'channel':    'ghi_wm2',
+        'start_utc':  start_ts,
+        'end_utc':    end_ts,
+        'issue':      'GHI > 0 during astronomical night (solar elevation below civil twilight)',
+        'action':     'exclude',
+        'note':       '%d readings with GHI up to %.0f W/m2 when sun is below %.0f deg elevation; '
+                      'sensor noise or clock error.' % (count, max_val, GHI_NIGHT_SOLAR_ELEV_DEG),
+    }
