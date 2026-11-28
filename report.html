@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridgeline Schools Weather Network &mdash; Health Report</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;font-size:10.5pt;color:#111;
+       background:#fff;padding:18mm 20mm;max-width:210mm;margin:auto}
+  h1{font-size:16pt;font-weight:bold;letter-spacing:.03em;margin-bottom:4pt;color:#1a1a2e}
+  h2{font-size:11.5pt;font-weight:bold;margin:14pt 0 5pt;color:#1a1a2e;
+     border-bottom:1px solid #ccc;padding-bottom:2pt}
+  h3{font-size:10.5pt;font-weight:bold;margin:10pt 0 3pt;color:#1a1a2e}
+  p{margin-bottom:6pt;line-height:1.45}
+  ul{margin:0 0 6pt 16pt;line-height:1.45}
+  li{margin-bottom:2pt}
+  table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:8pt}
+  th{background:#1a1a2e;color:#fff;padding:4pt 6pt;text-align:left;font-weight:bold}
+  td{padding:3pt 6pt;border-bottom:1px solid #ddd;vertical-align:top}
+  tr:nth-child(even) td{background:#f7f7f9}
+  .ok{color:#1a7a1a;font-weight:bold}
+  .warn{color:#b35900;font-weight:bold}
+  .bad{color:#b30000;font-weight:bold}
+  .box{border:1px solid #ccc;padding:8pt 10pt;margin-bottom:8pt;background:#f9f9f9}
+  .rec{border-left:4px solid #1a1a2e;padding:6pt 10pt;background:#eef0f8;margin-bottom:8pt}
+  .meta{font-size:8.5pt;color:#555;margin-top:2pt}
+  .page-break{page-break-before:always}
+  @media print{body{padding:12mm 15mm}h2{page-break-after:avoid}}
+</style>
+</head>
+<body>
+
+<h1>Ridgeline Schools Weather Network &mdash; Network Health Report</h1>
+<p class="meta">Period covered: 1 March &ndash; 11 April 2025 &nbsp;|&nbsp;
+8 stations &nbsp;|&nbsp; Data checked: 48,374 ten-minute records &nbsp;|&nbsp;
+Prepared for: network coordinator</p>
+
+<!-- EXECUTIVE SUMMARY -->
+<h2>Executive Summary</h2>
+<div class="box">
+<p><strong>Spring climate summary:</strong>
+Five stations (S01, S02, S04, S05, S06) can contribute to the spring summary with the
+exclusions and caveats noted below. S03 has a usable temperature record once three bad
+periods are removed. S07&rsquo;s wind data after 26 March needs recalibration before use.
+S08 has a 35-hour data gap and a duplicated day, leaving only about 36 days of clean data.</p>
+
+<p><strong>Technician visit:</strong>
+Send the technician to <strong>S05 (Eastside Rec Centre)</strong>. The humidity sensor
+has been broken since 7 March &mdash; nearly five weeks of unusable RH readings &mdash;
+and the GPS receiver is reporting a position that is 20&thinsp;km from the install sheet,
+which needs physical verification. No remote fix is possible for either issue.</p>
+</div>
+
+<!-- QUESTION 1 -->
+<h2>Q1. Which data is good enough for the spring climate summary?</h2>
+
+<h3>Station status overview</h3>
+<table>
+  <tr>
+    <th>Station</th><th>Elevation (m)</th><th>Coverage</th>
+    <th>Flags</th><th>Usable channels</th><th>Climate summary status</th>
+  </tr>
+  <tr>
+    <td><strong>S01</strong> Saddle Ridge Hut</td><td>2 913</td>
+    <td class="ok">100 %</td>
+    <td>1 minor</td>
+    <td>All clean except one GHI point</td>
+    <td class="ok">&#10003; Include all channels</td>
+  </tr>
+  <tr>
+    <td><strong>S02</strong> North Mesa School</td><td>1 623</td>
+    <td class="ok">100 %</td>
+    <td>1 correctable</td>
+    <td>All except raw pressure after 21 Mar</td>
+    <td class="warn">&#9888; Include; correct pressure offset first</td>
+  </tr>
+  <tr>
+    <td><strong>S03</strong> Valley Library</td><td>1 523</td>
+    <td class="ok">100 %</td>
+    <td>5 (all exclude)</td>
+    <td>Temp after removing 3 bad periods</td>
+    <td class="warn">&#9888; Include temp with exclusions; other channels clean</td>
+  </tr>
+  <tr>
+    <td><strong>S04</strong> Foothills Community Garden</td><td>1 763</td>
+    <td class="ok">100 %</td>
+    <td>2</td>
+    <td>Temp, pressure, wind, RH clean; rain uncertain</td>
+    <td class="warn">&#9888; Exclude rain before 2 Apr; temp note re paint bias</td>
+  </tr>
+  <tr>
+    <td><strong>S05</strong> Eastside Rec Centre</td><td>1 644</td>
+    <td class="ok">100 %</td>
+    <td>2</td>
+    <td>Temp, pressure, wind clean; RH broken 7&ndash;11 Mar</td>
+    <td class="warn">&#9888; Exclude RH 7&ndash;11 Mar; other channels usable</td>
+  </tr>
+  <tr>
+    <td><strong>S06</strong> South Hills Fire Station</td><td>1 891</td>
+    <td class="ok">100 %</td>
+    <td>21</td>
+    <td>Temp, RH, pressure, wind clean; GHI and timestamps need correction after 24 Mar</td>
+    <td class="warn">&#9888; Usable; correct timestamps after 24 Mar before using GHI</td>
+  </tr>
+  <tr>
+    <td><strong>S07</strong> Riverbend Farm</td><td>1 525</td>
+    <td class="ok">100 %</td>
+    <td>1 correctable</td>
+    <td>Temp, RH, pressure, rain clean; wind unreliable after 26 Mar</td>
+    <td class="warn">&#9888; Include except wind after 26 Mar (needs recalibration)</td>
+  </tr>
+  <tr>
+    <td><strong>S08</strong> Plains Grange Hall</td><td>1 437</td>
+    <td class="bad">35-hr gap; data ends 5 Apr</td>
+    <td>2</td>
+    <td>Clean where present; missing 35 h (Mar gap) and 1 day duplicated (5 Apr); data ends 5 Apr</td>
+    <td class="warn">&#9888; Include with gap noted; exclude 5 Apr (duplicated day)</td>
+  </tr>
+</table>
+
+<h3>Station-by-station detail</h3>
+
+<p><strong>S01 (Saddle Ridge Hut, 2 913&thinsp;m).</strong>
+One GHI reading on 13 March is non-zero while the sun is well below the horizon (a single
+noise point). Temperature ranges from &minus;18.7&thinsp;&deg;C to +14.1&thinsp;&deg;C,
+mean wind 14.5&thinsp;km/h. This is the highest-elevation station in the network and its
+six weeks of data are otherwise clean. <span class="ok">All channels suitable.</span></p>
+
+<p><strong>S02 (North Mesa School, 1 623&thinsp;m).</strong>
+On 21 March around 11:00 local time a volunteer swapped the pressure board without
+calibrating. The logger data shows a step increase of +6.5&thinsp;hPa at 17:20&thinsp;UTC
+that persists to the end of the dataset. The first 20.7 days of pressure are reliable;
+the remaining 21.3 days can be corrected by subtracting the constant offset before use.
+Temperature, humidity, wind, and rain are clean throughout.
+<span class="warn">Pressure after 21 Mar needs a &minus;6.5&thinsp;hPa correction.</span></p>
+
+<p><strong>S03 (Valley Library, 1 523&thinsp;m).</strong>
+Temperature has four isolated error-code spikes (&minus;40&thinsp;&deg;C or
++85&thinsp;&deg;C, DS18B20 sensor sentinel values) and a 3.3-day stuck period
+(18&ndash;21 March, 481 intervals at exactly 6.5&thinsp;&deg;C). Excluding these
+leaves 5&thinsp;563 of 6&thinsp;048 rows (92&thinsp;%) usable for temperature.
+Humidity, pressure, wind, and rain show no anomalies.
+<span class="warn">Remove flagged temperature rows before use.</span></p>
+
+<p><strong>S04 (Foothills Community Garden, 1 763&thinsp;m).</strong>
+Two flags. The rain gauge funnel was confirmed blocked with leaves and a bird nest on
+2 April; the gauge had recorded 21.2&thinsp;mm in the previous five weeks, but actual
+rainfall was likely higher &mdash; those totals should be excluded. A freshly painted
+white post supporting the radiation shield (15 March) may cause a daytime warm bias
+in temperature, but values remain in physical range and no step-change is detectable;
+this is flagged as a caution rather than an exclusion.
+<span class="warn">Exclude rain before 2 Apr; note possible temp warm bias after 15 Mar.</span></p>
+
+<p><strong>S05 (Eastside Rec Centre, 1 644&thinsp;m).</strong>
+The humidity sensor failed on 7 March, reporting values above 100&thinsp;%
+(physically impossible) until 11 March &mdash; 3.5 days of bad RH. Temperature
+(&minus;5.3 to +27.1&thinsp;&deg;C), pressure, wind, and rain are clean throughout.
+The GPS receiver reports a position 20.5&thinsp;km from the install-sheet coordinates;
+it is not known which coordinate is wrong. This does not affect the weather readings but
+the station location should be verified on-site.
+<span class="warn">Exclude RH 7&ndash;11 Mar; all other channels usable.</span></p>
+
+<p><strong>S06 (South Hills Fire Station, 1 891&thinsp;m).</strong>
+S06 carries 21 flags, but most share a single root cause. After a battery swap on 24 March
+the logger reset its clock to local time (UTC&minus;6) instead of UTC. This creates a
+&minus;21&thinsp;600-second (6-hour) offset on all timestamps from 24 March onwards, which
+is why GHI values appear positive during what the logger records as nighttime UTC &mdash;
+they are actually midday measurements stored 6 hours behind. Additionally 36 rows on
+24 March carry duplicate timestamps from the clock reset. Temperature, humidity, pressure,
+and wind are unaffected by the timestamp error. Adding 6 hours to all timestamps from
+24 March 11:00 UTC onwards corrects the record.
+<span class="warn">Timestamps from 24 Mar need +6&thinsp;h correction; GHI from that date
+is usable after correction; temp/pressure/wind/rain clean throughout.</span></p>
+
+<p><strong>S07 (Riverbend Farm, 1 525&thinsp;m).</strong>
+The original anemometer cups cracked on 26 March and were replaced with a different-brand
+unit. Mean wind speed dropped from 10.9&thinsp;km/h before the swap to 2.5&thinsp;km/h
+after &mdash; an 85&thinsp;% reduction inconsistent with the weather. The new unit has a
+different calibration curve or starting threshold. Temperature, humidity, pressure, and
+rain are clean for the full six weeks.
+<span class="warn">Wind after 26 Mar unreliable until recalibrated; all other channels clean.</span></p>
+
+<p><strong>S08 (Plains Grange Hall, 1 437&thinsp;m).</strong>
+Data is present from 1 March but ends on 5 April (the full period runs to 11 April),
+suggesting a persistent connectivity or power issue after 5 April. Within that period
+there is a 35-hour gap (16&ndash;18 March, caused by the SIM data plan running out) and
+the entire day of 5 April is duplicated (144 rows logged twice). Clean data covers
+approximately 34 days once the gap and duplicate day are removed.
+<span class="warn">Exclude the gap period and the duplicate day; note the data ends 6 days early.</span></p>
+
+<!-- QUESTION 2 -->
+<h2>Q2. Where should the technician be sent next week?</h2>
+
+<div class="rec">
+<h3>Recommendation: S05 (Eastside Rec Centre)</h3>
+<p>Send the technician to S05. It has two hardware problems that cannot be resolved
+remotely, one of which has been degrading the dataset for nearly five weeks.</p>
+</div>
+
+<h3>Primary reason: broken humidity sensor</h3>
+<p>The data shows RH values above 100&thinsp;% (physically impossible) starting at
+07 March 12:10 and continuing until 11 March 00:00 &mdash; 3.5 days, 451 affected readings.
+The volunteer maintenance note of 10 March records that the kids had noticed &ldquo;the
+humidity says 100 all week&rdquo;; this corroborates that the fault was already present
+by that date, though it does not specify when it began. No sign of recovery is visible
+in the data. No remote fix is possible; the sensor element requires physical inspection
+or replacement.</p>
+
+<h3>Secondary reason: GPS position discrepancy</h3>
+<p>All 983 GPS fixes at S05 report latitude 39.754&thinsp;N, while the install sheet
+shows 39.570&thinsp;N &mdash; a difference of 20.5&thinsp;km. The longitude is correct.
+This could mean the GPS receiver was configured with the wrong station file, or the
+install sheet contains an error. Only a technician on site can verify the actual location
+and correct whichever record is wrong.</p>
+
+<h3>Why S05 and not the second-best candidate (S07)?</h3>
+<p>S07 also needs attention: its anemometer was replaced on 26 March with a unit of a
+different brand and the wind speed has dropped 85&thinsp;% &mdash; from a mean of
+10.9&thinsp;km/h to 2.5&thinsp;km/h &mdash; indicating a calibration mismatch. However,
+the wind fault at S07 affects only one channel and has been present for less than three
+weeks. The humidity fault at S05 has been active for over five weeks and affects a primary
+climate variable. S05 also has the GPS discrepancy, which adds a second independent issue
+requiring a site visit. Given that there is only one technician hour available, S05 is the
+higher-priority visit.</p>
+
+<h3>What the technician should do at S05 (in order)</h3>
+<ul>
+  <li>Check the humidity sensor element and replace if faulty (bring spare).</li>
+  <li>Confirm the physical location using a GPS device or map and update the
+      station metadata (install sheet or GPS receiver configuration) accordingly.</li>
+  <li>Note the current sensor readings and any visible hardware issues for the log.</li>
+</ul>
+
+<h3>Remaining issues that do not require an immediate visit</h3>
+<table>
+  <tr><th>Station</th><th>Issue</th><th>Can wait?</th></tr>
+  <tr><td>S02</td><td>Pressure offset +6.5&thinsp;hPa (uncalibrated board swap)</td>
+      <td>Yes &mdash; apply &minus;6.5&thinsp;hPa correction in software</td></tr>
+  <tr><td>S03</td><td>Temperature error codes and stuck period (possible sensor fault)</td>
+      <td>Moderate &mdash; usable data remains; sensor should be checked on next visit</td></tr>
+  <tr><td>S06</td><td>Logger clock 6 h behind UTC (battery swap reset)</td>
+      <td>Yes &mdash; correct timestamps in software (+21&thinsp;600&thinsp;s from 24 Mar)</td></tr>
+  <tr><td>S07</td><td>Anemometer calibration unknown after brand swap</td>
+      <td>Next priority &mdash; recalibration needed; schedule for following week</td></tr>
+  <tr><td>S08</td><td>Data ends 6 days early; gap in March</td>
+      <td>Investigate connectivity remotely first</td></tr>
+</table>
+
+<p class="meta" style="margin-top:14pt;border-top:1px solid #ccc;padding-top:6pt">
+Report generated from automated quality-checker output (flags.csv, 35 flags across 8 stations).
+Data source: ERA5 reanalysis via Open-Meteo (CC&nbsp;BY&nbsp;4.0).
+Station names, hardware, and notes are specific to this network.
+</p>
+
+</body>
+</html>
