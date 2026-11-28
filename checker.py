@@ -65,9 +65,61 @@ def validate_flag(flag):
     return True
 
 
+def validate_pack_structure(pack_dir):
+    """
+    Validate that the data pack has the required files and directories.
+
+    Checks performed (in order):
+    1. stations.csv exists and is readable.
+    2. data/ subdirectory exists.
+
+    Logs a clear ERROR message and calls sys.exit(1) for each failure.
+    Returns normally (None) if all checks pass.
+
+    This is called before any check logic runs, so a malformed or incomplete
+    pack produces a single, actionable error message rather than a traceback
+    or silent empty output.
+    """
+    stations_path = os.path.join(pack_dir, 'stations.csv')
+    if not os.path.isfile(stations_path):
+        logger.error(
+            'stations.csv not found in %s -- '
+            'this file is required to identify stations and their coordinates.',
+            pack_dir,
+        )
+        sys.exit(1)
+
+    data_dir = os.path.join(pack_dir, 'data')
+    if not os.path.isdir(data_dir):
+        logger.error(
+            'data/ directory not found in %s -- '
+            'station CSV files are expected at data/Sxx.csv. '
+            'Create the data/ directory and add at least one station file.',
+            pack_dir,
+        )
+        sys.exit(1)
+
+    csv_files = [f for f in os.listdir(data_dir) if f.endswith('.csv')]
+    if not csv_files:
+        logger.error(
+            'data/ directory in %s contains no CSV files -- '
+            'at least one station data file (e.g. S01.csv) is required.',
+            pack_dir,
+        )
+        sys.exit(1)
+
+
 def run_all_checks(pack_dir):
     all_flags = []
-    stations  = load_stations(pack_dir)
+
+    # Load station metadata -- validate_pack_structure has already confirmed
+    # stations.csv exists, but we still catch ValueError for bad column sets.
+    try:
+        stations = load_stations(pack_dir)
+    except (FileNotFoundError, ValueError) as exc:
+        logger.error('Cannot load station metadata: %s', exc)
+        sys.exit(1)
+
     logger.info('Processing %d stations: %s',
                 len(stations), [s['station_id'] for s in stations])
 
@@ -140,6 +192,9 @@ def main():
     if not os.path.isdir(args.pack_dir):
         logger.error('Data pack folder not found: %s', args.pack_dir)
         sys.exit(1)
+
+    # Validate required pack structure before running any checks
+    validate_pack_structure(args.pack_dir)
 
     logger.info('Starting checker on pack: %s', os.path.abspath(args.pack_dir))
     flags = run_all_checks(args.pack_dir)
