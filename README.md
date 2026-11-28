@@ -1,6 +1,6 @@
 Kritika Kumrawat
 1272251096@mitwpu.edu.in
-Video: [PENDING - will be added before submission]
+Video: https://drive.google.com/file/d/1jJBK6xcSnNs9AROkMpVNDjmMzGTnY9u6/view?usp=sharing
 Run: python checker.py input_data
 
 ---
